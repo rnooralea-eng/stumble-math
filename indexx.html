@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Stumble Math: Petualangan Suku Banyak</title>
+<meta name="claude:search" content="Game edukasi Stumble Math untuk Matematika Wajib kelas 12 tentang dasar suku banyak (polinomial). Arena obstacle course 3D ala Stumble Guys dengan joystick dan tombol lompat, platform warna-warni, balok bergerak, jurang, lima checkpoint soal pilihan ganda, refleksi, dan sertifikat PDF atau PNG.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--card:#fff;--ink:#2b2350;--soft:#efeaff;--pri:#ff5fa2;--sec:#7c4dff;--ok:#1fb86b;--bad:#ff4d4d}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--card:#2a2250;--ink:#f6f2ff;--soft:#3b3270}}
+:root[data-theme="dark"]{--card:#2a2250;--ink:#f6f2ff;--soft:#3b3270}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;color:var(--ink);background:linear-gradient(#35b6ff,#9be4ff 70%,#e6f9ff);overflow-x:hidden}
+#bg{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.cloud{position:absolute;width:140px;height:46px;background:#fff;border-radius:50px;opacity:.9;animation:drift linear infinite}
+@keyframes drift{from{transform:translateX(-200px)}to{transform:translateX(110vw)}}
+.plat{position:absolute;width:130px;height:34px;border-radius:12px;box-shadow:0 14px 0 rgba(0,0,0,.18);animation:bob 4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-22px)}}
+#app{position:relative;max-width:780px;margin:0 auto;padding:16px}
+.screen{display:none;animation:pop .5s}.screen.on{display:block}
+@keyframes pop{from{opacity:0;transform:translateY(20px) scale(.97)}}
+.card{background:var(--card);border-radius:26px;padding:22px;box-shadow:0 8px 0 rgba(60,30,120,.25),0 18px 40px rgba(60,30,120,.25);border:4px solid #fff}
+.center{text-align:center}
+h1{font-size:clamp(40px,11vw,76px);margin:6px 0 0;line-height:.95;font-weight:900;color:#ffe14d;-webkit-text-stroke:3px #c2185b;paint-order:stroke fill;text-shadow:0 5px 0 #c2185b,0 10px 0 #7a0b3e,0 16px 20px rgba(0,0,0,.3);transform:rotate(-3deg)}
+h1.s{font-size:clamp(28px,7vw,46px)}
+.sub{display:inline-block;margin:18px 0 8px;background:var(--sec);color:#fff;font-weight:900;padding:8px 20px;border-radius:40px;box-shadow:0 5px 0 #4527a0;font-size:clamp(13px,3.8vw,18px)}
+.tag{font-weight:800;color:#2b2350;background:#ffe66d;display:inline-block;padding:5px 16px;border-radius:12px;box-shadow:0 4px 0 #d9a900;margin-bottom:10px}
+.btn{font:inherit;font-weight:900;font-size:20px;color:#fff;background:linear-gradient(#ffa63d,#ff6a00);border:0;border-radius:18px;padding:14px 30px;box-shadow:0 7px 0 #b34700,0 12px 18px rgba(0,0,0,.25);cursor:pointer;margin:6px}
+.btn:active:not(:disabled){transform:translateY(5px);box-shadow:0 2px 0 #b34700}
+.btn:disabled{background:#b9b3cf;box-shadow:0 7px 0 #8d86a8;cursor:not-allowed}
+.btn.g{background:linear-gradient(#3fe08a,#16a85a);box-shadow:0 7px 0 #0d7a40}.btn.b{background:linear-gradient(#6cc4ff,#2c7be5);box-shadow:0 7px 0 #1a4f9e}.btn.big{font-size:28px;padding:18px 56px}
+input,textarea{font:inherit;width:100%;border:4px solid var(--sec);border-radius:16px;padding:13px 16px;font-size:18px;background:var(--card);color:var(--ink);outline:none}
+label{display:block;font-weight:900;margin:12px 0 8px;text-align:left}
+.hello{min-height:30px;font-weight:900;font-size:20px;color:var(--sec);margin:8px 0}
+.stage{height:170px;position:relative}
+.hero{position:absolute;bottom:14px;left:50%;width:90px;height:110px;margin-left:-45px;animation:run 1.1s ease-in-out infinite}
+.hero .body{position:absolute;top:0;width:90px;height:90px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff0b0,#ffc21a 45%,#e08a00);box-shadow:inset -8px -10px 14px rgba(0,0,0,.2)}
+.eye{position:absolute;top:32px;width:20px;height:24px;background:#fff;border-radius:50%}.eye:after{content:"";position:absolute;width:10px;height:12px;background:#222;border-radius:50%;top:6px;left:7px}
+.e1{left:18px}.e2{left:52px}.smile{position:absolute;left:30px;top:60px;width:30px;height:16px;border-bottom:5px solid #7a3b00;border-radius:0 0 30px 30px}
+.leg{position:absolute;bottom:0;width:22px;height:28px;background:#7c4dff;border-radius:10px 10px 14px 14px}.leg.l{left:18px;animation:lg .3s linear infinite}.leg.r{left:50px;animation:lg .3s linear infinite reverse}
+@keyframes lg{50%{transform:translateY(-12px) rotate(25deg)}}@keyframes run{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-34px) rotate(6deg)}}
+.shadow{position:absolute;bottom:-6px;left:8px;width:74px;height:14px;background:rgba(0,0,0,.25);border-radius:50%}
+.tb{position:fixed;right:10px;top:calc(10px + env(safe-area-inset-top,0px));z-index:9;display:flex;gap:6px;align-items:center;background:rgba(255,255,255,.6);padding:4px 8px;border-radius:30px}
+.tb button{width:40px;height:40px;border-radius:50%;border:3px solid #fff;background:var(--sec);color:#fff;font-size:18px;cursor:pointer}.tb button.off{background:#8d86a8}.tb input{width:70px;padding:0;border:0}
+ul.l{text-align:left;line-height:1.8;font-weight:700;padding-left:8px;font-size:18px;list-style:none}
+.hud{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:900;margin-bottom:8px}.hud span{background:var(--card);padding:5px 14px;border-radius:20px;border:3px solid #fff}
+.bar{height:14px;background:rgba(255,255,255,.7);border-radius:10px;overflow:hidden;margin-bottom:8px;border:2px solid #fff}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff5fa2,#ffc21a);transition:width .2s}
+.gw{position:relative;border-radius:20px;overflow:hidden;border:4px solid #fff;box-shadow:0 10px 30px rgba(0,0,0,.3);user-select:none;-webkit-user-select:none}
+#gc{width:100%;height:auto;display:block}
+.ov{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(40,20,90,.7);overflow:auto;padding:10px;z-index:5}.ov.on{display:flex}.ov .card{width:100%;max-height:100%;overflow:auto;padding:16px}
+#joy{position:absolute;left:12px;bottom:12px;width:112px;height:112px;border-radius:50%;background:rgba(255,255,255,.35);border:4px solid #fff;touch-action:none;z-index:3}
+#knob{position:absolute;left:28px;top:28px;width:48px;height:48px;border-radius:50%;background:var(--pri);box-shadow:0 4px 0 #c42a73;pointer-events:none}
+#jb{position:absolute;right:14px;bottom:18px;width:92px;height:92px;border-radius:50%;border:4px solid #fff;background:linear-gradient(#ffa63d,#ff6a00);color:#fff;font:inherit;font-weight:900;font-size:17px;z-index:3;touch-action:none;box-shadow:0 6px 0 #b34700}
+.q{font-size:19px;font-weight:800;line-height:1.4;margin:6px 0 10px;text-align:left}
+.opt{display:block;width:100%;text-align:left;font:inherit;font-weight:800;font-size:17px;color:var(--ink);background:var(--soft);border:3px solid transparent;border-radius:14px;padding:10px 14px;margin:7px 0;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.15)}
+.opt.ok{background:#c7f5dc;border-color:var(--ok);color:#0a5a30}.opt.no{background:#ffd5d5;border-color:var(--bad);color:#8a1010}
+.fb{font-weight:700;margin:8px 0;text-align:left}
+.chips{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:6px 0}.chip{font:inherit;font-weight:900;border:3px solid var(--sec);background:var(--card);color:var(--ink);border-radius:14px;padding:8px 14px;cursor:pointer}.chip.on{background:var(--sec);color:#fff}
+.mat{text-align:left;font-size:18px;line-height:1.6}.fm{background:var(--soft);border-radius:14px;padding:10px;text-align:center;font-weight:900;font-size:24px;margin:8px 0}
+.mat .k{display:inline-block;padding:2px 10px;border-radius:10px;color:#fff;font-weight:900;margin:2px}
+.big{font-size:64px;font-weight:900;color:var(--sec)}
+.cwrap{background:#fff;border-radius:14px;padding:8px;box-shadow:0 12px 30px rgba(0,0,0,.3)}#cert{width:100%;height:auto;display:block}
+.row{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+@media (max-width:480px){.btn{font-size:17px;padding:12px 20px}.card{padding:16px}#joy{width:96px;height:96px}#knob{left:22px;top:22px}#jb{width:78px;height:78px}}
+@media (prefers-reduced-motion:reduce){.cloud,.plat,.hero{animation:none}}
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<div class="tb"><button id="mu" aria-label="Musik">🎵</button><button id="fx" aria-label="Efek suara">🔊</button><input type="range" id="vol" min="0" max="1" step=".05" value=".7" aria-label="Volume"></div>
+<div id="app">
+
+<section class="screen on center" id="s-intro">
+  <h1>STUMBLE<br>MATH</h1>
+  <div class="sub">Petualangan Menaklukkan Suku Banyak</div>
+  <div class="stage"><div class="hero"><div class="shadow"></div><div class="leg l"></div><div class="leg r"></div><div class="body"><div class="eye e1"></div><div class="eye e2"></div><div class="smile"></div></div></div></div>
+  <div class="card">
+    <label for="nm" style="text-align:center">🧑‍🎓 MASUKKAN NAMA PEMAIN</label>
+    <input id="nm" maxlength="40" autocomplete="name" placeholder="Ketik namamu di sini">
+    <div class="hello" id="hello" aria-live="polite"></div>
+    <button class="btn g big" id="start" disabled>MULAI ▶</button>
+  </div>
+</section>
+
+<section class="screen center" id="s-tujuan">
+  <h1 class="s">TUJUAN PEMBELAJARAN</h1>
+  <div class="card" style="margin-top:22px"><p style="font-weight:800;text-align:left">Setelah menyelesaikan permainan, kamu diharapkan mampu:</p>
+  <ul class="l"><li>🧩 1. Memahami pengertian suku banyak.</li><li>🔤 2. Mengidentifikasi variabel, koefisien, konstanta, dan derajat suku banyak.</li><li>🎯 3. Menentukan suku-suku dalam bentuk suku banyak.</li><li>✨ 4. Memahami bentuk sederhana suku banyak.</li></ul>
+  <button class="btn g" id="toMat">LANJUTKAN ▶</button></div>
+</section>
+
+<section class="screen center" id="s-materi">
+  <h1 class="s">MATERI</h1>
+  <div class="chips" id="chips"></div>
+  <div class="card"><div class="mat" id="mBody"></div>
+  <div class="row"><button class="btn b" id="mPrev">◀ Kembali</button><button class="btn g" id="mNext">Lanjut ▶</button></div></div>
+</section>
+
+<section class="screen" id="s-game">
+  <div class="hud"><span id="hScore">⭐ 0</span><span id="hCk">🚩 Soal 1/5</span><span id="hOk">🏁 0/5</span></div>
+  <div class="bar"><i id="bar"></i></div>
+  <div class="gw" id="gw"><canvas id="gc" width="760" height="480"></canvas>
+    <div id="joy"><div id="knob"></div></div><button id="jb">LOMPAT</button>
+    <div class="ov on" id="ovS"><div class="card center"><h2 style="margin:0">🏃 LATIHAN: ARENA SUKU BANYAK</h2>
+      <ul class="l" style="font-size:16px"><li>🕹️ Joystick kiri untuk bergerak (laptop: WASD atau panah).</li><li>⬆️ Tombol LOMPAT di kanan (laptop: Spasi).</li><li>🕳️ Lompati jurang, panjat tangga, hindari balok bergerak.</li><li>🚧 Di tiap checkpoint ada 1 soal untuk membuka jalan. Total 5 soal.</li><li>🏁 Capai garis finis!</li></ul>
+      <button class="btn g big" id="run">MULAI LARI!</button></div></div>
+    <div class="ov" id="ovQ"></div>
+  </div>
+</section>
+
+<section class="screen center" id="s-hasil">
+  <div class="card"><h2 style="margin:0">🎉 SKOR AKHIR</h2><div class="big" id="hNilai"></div>
+  <p style="font-weight:800;font-size:19px" id="hDet"></p>
+  <button class="btn g big" id="toRef">LANJUT KE REFLEKSI ▶</button></div>
+</section>
+
+<section class="screen" id="s-ref">
+  <div class="card"><div class="tag">REFLEKSI</div>
+    <label for="r1">1. Apa yang kamu pelajari dari permainan ini?</label><textarea id="r1" rows="2"></textarea>
+    <label>2. Apakah kamu sudah memahami unsur-unsur suku banyak?</label>
+    <div class="chips" data-g="2"><button class="chip">😄 Sudah paham</button><button class="chip">🙂 Cukup paham</button><button class="chip">🤔 Belum paham</button></div>
+    <label>3. Bagian mana yang menurutmu paling menarik?</label>
+    <div class="chips" data-g="3"><button class="chip">🏃 Arena &amp; rintangan</button><button class="chip">🚧 Soal checkpoint</button><button class="chip">🎵 Musik &amp; efek</button><button class="chip">📚 Materi</button></div>
+    <label>4. Apakah permainan ini membantumu memahami suku banyak?</label>
+    <div class="chips" data-g="4"><button class="chip">🚀 Sangat membantu</button><button class="chip">👍 Cukup membantu</button><button class="chip">😐 Kurang membantu</button></div>
+    <div class="row"><button class="btn g" id="refDone" disabled>LANJUTKAN KE SERTIFIKAT ▶</button></div>
+    <div style="font-size:13px;text-align:center;opacity:.8">Semua pertanyaan wajib dijawab.</div></div>
+</section>
+
+<section class="screen center" id="s-cert">
+  <h2 style="color:#fff;text-shadow:0 3px 0 #5b2bd6;margin:6px 0 12px">🎉 Selamat! 🎉</h2>
+  <div class="cwrap"><canvas id="cert" width="1600" height="1131"></canvas></div>
+  <div class="row"><button class="btn g" id="dl">DOWNLOAD SERTIFIKAT (PDF)</button><button class="btn b" id="dlp">DOWNLOAD PNG</button><button class="btn" id="again">MAIN LAGI</button></div>
+  <div class="fb" id="dlmsg" style="color:#fff;font-weight:800;text-shadow:0 2px 0 #5b2bd6;text-align:center"></div>
+</section>
+</div>
+
+<script>
+(function(){
+"use strict";
+var $=function(i){return document.getElementById(i)};
+var player="";
+
+/* decor */
+var bg=$("bg"),pc=["#ff6fb5","#9b6bff","#4cc9f0","#ffd84d"];
+for(var i=0;i<6;i++){var c=document.createElement("div");c.className="cloud";c.style.top=(4+Math.random()*30)+"%";c.style.animationDuration=(40+Math.random()*40)+"s";c.style.animationDelay=(-Math.random()*60)+"s";bg.appendChild(c)}
+for(i=0;i<8;i++){var p=document.createElement("div");p.className="plat";p.style.background=pc[i%4];p.style.left=(i*13)%90+"%";p.style.top=(42+(i*17)%48)+"%";p.style.animationDelay=(-i*.6)+"s";bg.appendChild(p)}
+
+/* audio */
+var ac,mg,vol=.7,timer,step=0,musicOn=true,fxOn=true;
+var mel=[392,523,659,523,784,659,523,659,440,587,698,587,880,698,587,698];
+function tone(f,t,v,d,dl,sl){if(!ac)return;var s=ac.currentTime+(dl||0),o=ac.createOscillator(),g=ac.createGain();o.type=t;o.frequency.setValueAtTime(f,s);if(sl)o.frequency.exponentialRampToValueAtTime(sl,s+d);g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g);g.connect(mg);o.start(s);o.stop(s+d)}
+function tick(){if(!musicOn)return;var f=mel[step%16];tone(f,"square",.03,.17);if(step%2===0)tone(f/2,"triangle",.06,.2);if(step%4===2)tone(f*2,"square",.015,.08);step++}
+function startMusic(){try{if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();mg=ac.createGain();mg.gain.value=vol;mg.connect(ac.destination)}if(ac.resume)ac.resume();if(!timer)timer=setInterval(tick,190)}catch(e){}}
+document.addEventListener("pointerdown",startMusic,{once:true});
+$("mu").onclick=function(){musicOn=!musicOn;this.classList.toggle("off",!musicOn)};
+$("fx").onclick=function(){fxOn=!fxOn;this.classList.toggle("off",!fxOn);this.textContent=fxOn?"🔊":"🔇"};
+$("vol").oninput=function(){vol=+this.value;if(mg)mg.gain.value=vol};
+var SFX={jump:function(){tone(280,"sine",.09,.22,0,720)},fall:function(){tone(700,"sine",.09,.7,0,90)},bump:function(){tone(180,"square",.08,.2,0,70);tone(120,"sawtooth",.06,.2,.08)},
+check:function(){[523,659,784].forEach(function(f,i){tone(f,"square",.05,.15,i*.09)})},ok:function(){tone(784,"square",.06,.12);tone(1047,"square",.06,.25,.11)},
+bad:function(){tone(400,"triangle",.09,.2,0,250);tone(300,"triangle",.09,.25,.2,180)},point:function(){tone(1319,"square",.05,.1)},
+win:function(){[523,659,784,1047,784,1047,1319,1568].forEach(function(f,i){tone(f,"square",.06,.22,i*.13)})},cert:function(){[523,659,784,1047,1319].forEach(function(f,i){tone(f,"triangle",.08,.35,i*.15)})}};
+function sfx(n){if(fxOn&&ac)SFX[n]()}
+
+function show(id){document.querySelectorAll(".screen").forEach(function(s){s.classList.remove("on")});$("s-"+id).classList.add("on");window.scrollTo(0,0)}
+
+/* intro */
+var nm=$("nm");
+nm.addEventListener("input",function(){var v=nm.value.trim();$("start").disabled=!v;$("hello").textContent=v?"Halo, "+v+"! 👋":""});
+function begin(){var v=nm.value.trim();if(!v)return;player=v;show("tujuan")}
+$("start").onclick=begin;nm.addEventListener("keydown",function(e){if(e.key==="Enter")begin()});
+$("toMat").onclick=function(){mat(0);show("materi")};
+
+/* materi */
+var M=[
+["A. Pengertian Suku Banyak","<p>Suku banyak (polinomial) adalah bentuk aljabar yang terdiri dari <b>variabel</b>, <b>koefisien</b>, <b>konstanta</b>, dan <b>pangkat bilangan cacah</b>.</p><div class='fm'>P(x) = <span class='k' style='background:#ff5fa2'>3</span>x<sup><span class='k' style='background:#7c4dff'>2</span></sup> + <span class='k' style='background:#ff5fa2'>2</span>x + <span class='k' style='background:#1fb86b'>5</span></div><p>🌟 Contoh di atas adalah suku banyak.</p>"],
+["B. Unsur-unsur Suku Banyak","<p>Contoh: P(x) = 3x² + 2x + 5</p><p><span class='k' style='background:#2c7be5'>Variabel</span> huruf pengganti bilangan, yaitu x.<br><span class='k' style='background:#ff5fa2'>Koefisien</span> angka pengali variabel, yaitu 3 dan 2.<br><span class='k' style='background:#1fb86b'>Konstanta</span> bilangan tanpa variabel, yaitu 5.<br><span class='k' style='background:#7c4dff'>Pangkat</span> tingkat perpangkatan variabel, yaitu 2 dan 1.</p>"],
+["C. Derajat Suku Banyak","<p><b>Derajat</b> adalah pangkat tertinggi variabel dengan koefisien tidak nol.</p><div class='fm'>P(x) = 4x³ + 2x² + 5x + 7</div><p>Pangkat tertingginya 3, jadi <b>derajatnya 3</b>. 🏔️</p>"],
+["D. Suku-suku dan Bentuk Sederhana","<p><b>Suku</b> adalah bagian yang dipisahkan tanda tambah atau kurang (tandanya ikut suku).</p><div class='fm'>2x² + 3x − 5</div><p>Terdiri dari <b>tiga suku</b>: 2x², 3x, dan −5.</p><p><b>Bentuk sederhana</b>: gabungkan suku sejenis (variabel dan pangkat sama).<br>Contoh: 3x + 2x = 5x, dan 4 + 3 = 7.</p>"]];
+var mi=0;
+function mat(i){mi=i;$("mBody").innerHTML="<h2 style='margin-top:0;color:var(--sec)'>"+M[i][0]+"</h2>"+M[i][1];var ch=$("chips");ch.innerHTML="";M.forEach(function(m,k){var b=document.createElement("button");b.className="chip"+(k===i?" on":"");b.textContent=m[0].charAt(0);b.onclick=function(){mat(k)};ch.appendChild(b)});$("mPrev").style.visibility=i?"visible":"hidden";$("mNext").textContent=i<3?"Lanjut ▶":"MAIN GAME 🏃"}
+$("mPrev").onclick=function(){if(mi>0)mat(mi-1)};
+$("mNext").onclick=function(){if(mi<3)mat(mi+1);else{reset();$("ovS").classList.add("on");$("ovQ").classList.remove("on");show("game")}};
+
+/* course */
+var cv=$("gc"),g=cv.getContext("2d"),GW=760,GH=480,HY=165,K=76,NB=110,FZ=639;
+var B=[];for(var i=0;i<NB;i++)B[i]={w:4,h:0,g:0};
+[8,27,45,49,65,83].forEach(function(i){B[i].g=1});
+for(i=24;i<=31;i++)B[i].w=1.7;for(i=60;i<=68;i++)B[i].w=1.7;
+[41,.7,42,1.4,43,.7,77,.7,78,1.4,79,.7].forEach(function(v,k,a){if(k%2===0)B[v].h=a[k+1]});
+var BL=[[14,2.6,1.6,0],[34,2.6,2,1.5],[52,2.8,1.8,3],[70,2.4,2.2,2],[87,2.8,2.4,.5]].map(function(a){return{z:a[0]*6+3,amp:a[1],sp:a[2],ph:a[3]}});
+var NP=[[5,-3.2],[16,3.2],[36,-3.2],[48,3.2],[72,-3.2],[82,3.2],[100,-3.2],[101,3.2]].map(function(a,i){return{z:a[0]*6+3,x:a[1],c:pc[i%4],ph:i}});
+function fh(z,x){var i=Math.floor(z/6);if(i<0)i=0;if(i>=NB)return -1e9;var b=B[i];return(b.g||Math.abs(x)>b.w)?-1e9:b.h}
+var Q=[
+{d:"Mudah",q:"Pada suku banyak P(x) = 3x² + 2x + 5, koefisien dari x² adalah ...",o:["1","2","3","5","10"],a:2,e:"Koefisien adalah angka yang mengalikan variabel. Pada 3x², koefisiennya 3."},
+{d:"Mudah",q:"Konstanta pada suku banyak P(x) = 4x³ − 2x² + 5x − 7 adalah ...",o:["4","−2","5","−7","7"],a:3,e:"Konstanta adalah suku tanpa variabel, yaitu −7 (tanda minus ikut)."},
+{d:"Mudah",q:"Suku-suku dari 2x² + 3x − 5 adalah ...",o:["2x², 3x, dan −5","2, 3, dan 5","x², x, dan 5","2x² dan 3x","2x² + 3x dan −5"],a:0,e:"Suku dipisahkan tanda tambah atau kurang, jadi suku-sukunya 2x², 3x, dan −5."},
+{d:"Sedang",q:"Derajat dari suku banyak P(x) = 2x + 7x⁵ − 3 adalah ...",o:["1","2","3","5","7"],a:3,e:"Derajat adalah pangkat tertinggi, yaitu 5 pada 7x⁵ (bukan koefisien 7)."},
+{d:"Sedang",q:"Bentuk sederhana dari (3x² + 5x − 2) + (x² − 2x + 6) adalah ...",o:["4x² + 3x + 4","4x² + 7x + 4","2x² + 3x + 8","4x² + 3x − 8","3x² + 3x + 4"],a:0,e:"Gabungkan suku sejenis: 3x² + x² = 4x², 5x − 2x = 3x, −2 + 6 = 4."}];
+var wrongMsg=["Waduh, kamu tersandung kulit pisang! 🍌","Ups, kepleset di lantai licin! 🤪","Aduh, kepalamu pusing berputar! 😵"];
+var P,ck,gates,GS,camX,camZ,JR=false,J={x:0,z:0},KY={};
+function reset(){P={x:0,z:3,y:0,vy:0,on:true,inv:0,sp:0};ck={z:3};camX=0;camZ=-3;gates=[20,38,56,74,92].map(function(b,i){return{z:b*6+3,open:false,asked:false,ot:0,q:i}});GS={st:"idle",t:0,ok:0,bad:0,msg:"",mt:0,win:0,conf:[]};hud()}
+reset();
+function say(m){GS.msg=m;GS.mt=2.2}
+function hud(){var n=gates.filter(function(q){return q.asked}).length;$("hScore").textContent="⭐ "+GS.ok*20;$("hCk").textContent="🚩 Soal "+Math.min(n+(GS.st==="q"?0:1),5)+"/5";$("hOk").textContent="🏁 "+gates.filter(function(q){return q.open}).length+"/5";$("bar").style.width=Math.min(100,P.z/FZ*100)+"%"}
+function upd(dt){
+  var kx=(KY.r?1:0)-(KY.l?1:0),kz=(KY.u?1:0)-(KY.d?1:0),ax=kx||J.x,az=kz||J.z;
+  P.x=Math.max(-8,Math.min(8,P.x+ax*9*dt));P.sp=az>0?az*14:az*5;if(P.inv>0)P.inv-=dt;
+  var nz=P.z+P.sp*dt,gt=gates.filter(function(q){return !q.open})[0];
+  if(gt&&nz>gt.z-1.2)nz=gt.z-1.2;
+  if(nz>P.z&&fh(nz,P.x)>P.y+.4)nz=P.z;
+  P.z=Math.max(0,nz);
+  if(JR&&P.on){P.vy=9.5;P.on=false;sfx("jump")}JR=false;
+  var gr=fh(P.z,P.x);P.vy-=22*dt;P.y+=P.vy*dt;
+  if(gr>-1e8&&P.y<=gr&&P.vy<=0&&P.y>gr-.9){P.y=gr;P.vy=0;P.on=true}else P.on=false;
+  if(P.y<-8){sfx("fall");P.z=ck.z;P.x=0;P.y=fh(ck.z,0)+1;P.vy=0;P.inv=1.2;say("Aduh, jatuh! Balik ke checkpoint 😵")}
+  BL.forEach(function(b){var bx=b.amp*Math.sin(GS.t*b.sp+b.ph);b.x=bx;
+    if(P.inv<=0&&Math.abs(P.z-b.z)<1&&Math.abs(P.x-bx)<1.2&&P.y<1.4){sfx("bump");P.z=Math.max(ck.z,b.z-4);P.vy=6;P.on=false;P.inv=1.3;say("Bonk! Terpental balok! 💥")}});
+  if(gt&&!gt.asked&&P.z>gt.z-3.2){gt.asked=true;GS.st="q";showQ(gt)}
+  if(P.z>=FZ){GS.st="win";GS.win=0;sfx("win");for(var i=0;i<90;i++)GS.conf.push({x:Math.random()*GW,y:-Math.random()*300,vx:(Math.random()-.5)*60,vy:90+Math.random()*120,c:pc[i%4]})}
+}
+function sOf(dz){return 1/(1+Math.max(dz,-3)/9)}
+function pj(x,z,h){var s=sOf(z-camZ);return{x:GW/2+(x-camX)*K*s,y:HY+(GH*.9-HY)*s-(h||0)*K*s,s:s,u:K*s}}
+function shade(col){return col}
+function ch(x,z,y,gy,col,t,run,sc){
+  var p=pj(x,z,y),q=pj(x,z,gy),r=.6*p.u*sc,lg=Math.sin(t*14)*r*.3*run;
+  g.fillStyle="rgba(0,0,0,.25)";g.beginPath();g.ellipse(q.x,q.y,r,r*.3,0,0,7);g.fill();
+  g.fillStyle="#7c4dff";g.fillRect(p.x-r*.6,p.y-r*.7-lg,r*.5,r*.7);g.fillRect(p.x+r*.1,p.y-r*.7+lg,r*.5,r*.7);
+  var cy=p.y-r*1.6,bd=g.createRadialGradient(p.x-r*.35,cy-r*.4,r*.1,p.x,cy,r*1.1);bd.addColorStop(0,"#fff6c4");bd.addColorStop(.45,col);bd.addColorStop(1,"rgba(0,0,0,.45)");
+  g.fillStyle=col;g.beginPath();g.arc(p.x,cy,r,0,7);g.fill();g.fillStyle=bd;g.beginPath();g.arc(p.x,cy,r,0,7);g.fill();
+  g.fillStyle="#fff";g.beginPath();g.ellipse(p.x-r*.3,cy-r*.05,r*.2,r*.26,0,0,7);g.ellipse(p.x+r*.3,cy-r*.05,r*.2,r*.26,0,0,7);g.fill();
+  g.fillStyle="#222";g.beginPath();g.arc(p.x-r*.3,cy,r*.1,0,7);g.arc(p.x+r*.3,cy,r*.1,0,7);g.fill();
+  g.strokeStyle="#7a0b3e";g.lineWidth=3;g.beginPath();g.arc(p.x,cy+r*.25,r*.25,.1,3);g.stroke()}
+function arch(z,h,label,open){
+  var a=pj(-4.3,z,0),b=pj(4.3,z,0),u=a.u;
+  g.fillStyle="#ff5fa2";g.fillRect(a.x-u*.2,a.y-h*u,u*.4,h*u);g.fillRect(b.x-u*.2,b.y-h*u,u*.4,h*u);
+  g.fillStyle="#7c4dff";g.fillRect(a.x-u*.2,a.y-h*u,b.x-a.x+u*.4,u*.7);
+  g.fillStyle="#fff";g.font="900 "+Math.max(10,u*.5)+"px sans-serif";g.textAlign="center";g.fillText(label,(a.x+b.x)/2,a.y-h*u+u*.52)}
+function draw(){
+  var sk=g.createLinearGradient(0,0,0,GH);sk.addColorStop(0,"#2fa8f5");sk.addColorStop(.5,"#a6e6ff");sk.addColorStop(1,"#eafaff");g.fillStyle=sk;g.fillRect(0,0,GW,GH);
+  g.fillStyle="#fff";for(var c=0;c<4;c++){var cx=((c*230-GS.t*14)%(GW+200)+GW+200)%(GW+200)-100;g.beginPath();g.arc(cx,50+c%2*30,22,0,7);g.arc(cx+24,44+c%2*30,28,0,7);g.arc(cx+52,52+c%2*30,20,0,7);g.fill()}
+  for(var k=0;k<5;k++){var ix=((k*170+60-camX*4)%(GW+160)+GW+160)%(GW+160)-80,iy=90+(k%3)*30+Math.sin(GS.t+k)*6;g.fillStyle=pc[k%4];g.beginPath();g.ellipse(ix,iy,50,12,0,0,7);g.fill();g.fillStyle="#b07b4f";g.beginPath();g.moveTo(ix-40,iy);g.lineTo(ix+40,iy);g.lineTo(ix,iy+34);g.fill()}
+  var i0=Math.max(0,Math.floor(camZ/6)-1),i1=Math.min(NB-1,Math.floor((camZ+150)/6)+1);
+  for(var i=i1;i>=i0;i--){var b=B[i];if(b.g)continue;var z0=i*6,z1=z0+6;if(z1-camZ<-3)continue;
+    var s0=sOf(z0-camZ),s1=sOf(z1-camZ),xl0=GW/2+(-b.w-camX)*K*s0,xr0=GW/2+(b.w-camX)*K*s0,xl1=GW/2+(-b.w-camX)*K*s1,xr1=GW/2+(b.w-camX)*K*s1,yb0=HY+(GH*.9-HY)*s0,yb1=HY+(GH*.9-HY)*s1,yn=yb0-b.h*K*s0,yf=yb1-b.h*K*s1;
+    g.fillStyle=pc[i%4];g.beginPath();g.moveTo(xl0,yn);g.lineTo(xr0,yn);g.lineTo(xr1,yf);g.lineTo(xl1,yf);g.fill();
+    g.fillStyle="rgba(255,255,255,.35)";g.fillRect(xl0,yn,xr0-xl0,Math.max(2,3*s0));
+    g.fillStyle=pc[i%4];g.fillRect(xl0,yn,xr0-xl0,(b.h+.6)*K*s0);g.fillStyle="rgba(0,0,0,.3)";g.fillRect(xl0,yn,xr0-xl0,(b.h+.6)*K*s0)}
+  var E=[];
+  gates.forEach(function(q){E.push({z:q.z,f:function(){var a=pj(-4,q.z,0),bb=pj(4,q.z,0);arch(q.z,3.4,"SOAL "+(q.q+1),q.open);var hh=2.6*(1-q.ot);if(hh>.05){for(var s=0;s<8;s++){g.fillStyle=s%2?"#fff":"#ff5fa2";g.globalAlpha=.85;g.fillRect(a.x+(bb.x-a.x)*s/8,a.y-hh*a.u,(bb.x-a.x)/8+1,hh*a.u)}g.globalAlpha=1}}})});
+  E.push({z:FZ,f:function(){var a=pj(-4,FZ,0),bb=pj(4,FZ,0);for(var s=0;s<16;s++){g.fillStyle=s%2?"#222":"#fff";g.fillRect(a.x+(bb.x-a.x)*s/16,a.y-a.u*.3,(bb.x-a.x)/16+1,a.u*.3)}arch(FZ,4,"FINISH 🏁")}});
+  BL.forEach(function(b){E.push({z:b.z,f:function(){var p=pj(b.x,b.z,0),w=2.2*p.u,h=1.4*p.u;g.fillStyle="#ff4d4d";g.fillRect(p.x-w/2,p.y-h,w,h);g.fillStyle="#ff9a9a";g.beginPath();g.moveTo(p.x-w/2,p.y-h);g.lineTo(p.x-w*.4,p.y-h-p.u*.2);g.lineTo(p.x+w*.4,p.y-h-p.u*.2);g.lineTo(p.x+w/2,p.y-h);g.fill();g.fillStyle="#fff";g.fillRect(p.x-w/2,p.y-h*.65,w,h*.2)}})});
+  NP.forEach(function(n){E.push({z:n.z,f:function(){var y=Math.abs(Math.sin(GS.t*3+n.ph))*1;ch(n.x,n.z,y,0,n.c,GS.t+n.ph,1,.8)}})});
+  E.push({z:P.z,f:function(){if(P.inv>0&&Math.floor(GS.t*14)%2)return;var y=P.y;if(GS.st==="win")y+=Math.abs(Math.sin(GS.win*6))*1.5;var gr=fh(P.z,P.x);ch(P.x,P.z,y,gr>-1e8?gr:y-2,"#ffc21a",GS.t,P.on&&Math.abs(P.sp)>.5?1:0,1)}});
+  E.sort(function(a,b){return b.z-a.z}).forEach(function(e){if(e.z-camZ>150||e.z-camZ<-4)return;e.f()});
+  g.textAlign="center";
+  if(GS.mt>0){g.font="900 26px sans-serif";g.lineWidth=5;g.strokeStyle="#5b2bd6";g.strokeText(GS.msg,GW/2,60);g.fillStyle="#fff";g.fillText(GS.msg,GW/2,60)}
+  if(GS.st==="win"){GS.conf.forEach(function(p){g.fillStyle=p.c;g.fillRect(p.x,p.y,8,12)});g.font="900 64px sans-serif";g.lineWidth=8;g.strokeStyle="#c2185b";g.strokeText("FINISH! 🎉",GW/2,230);g.fillStyle="#ffe14d";g.fillText("FINISH! 🎉",GW/2,230)}}
+var last=0;
+function loop(ts){var dt=Math.min(.05,(ts-last)/1000||0);last=ts;
+  if($("s-game").classList.contains("on")){
+    GS.t+=dt;if(GS.mt>0)GS.mt-=dt;
+    gates.forEach(function(q){if(q.open&&q.ot<1)q.ot=Math.min(1,q.ot+dt*2)});
+    if(GS.st==="run")upd(dt);
+    if(GS.st==="win"){GS.win+=dt;GS.conf.forEach(function(p){p.x+=p.vx*dt;p.y+=p.vy*dt});if(GS.win>3.2){GS.st="end";finish()}}
+    camX+=(P.x-camX)*Math.min(1,dt*5);camZ=P.z-6;hud();draw()}
+  requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+
+/* input */
+$("run").onclick=function(){startMusic();$("ovS").classList.remove("on");GS.st="run"};
+var km={ArrowLeft:"l",a:"l",A:"l",ArrowRight:"r",d:"r",D:"r",ArrowUp:"u",w:"u",W:"u",ArrowDown:"d",s:"d",S:"d"};
+document.addEventListener("keydown",function(e){if(!$("s-game").classList.contains("on"))return;if(km[e.key]){KY[km[e.key]]=1;e.preventDefault()}else if(e.key===" "){if(GS.st==="run")JR=true;e.preventDefault()}});
+document.addEventListener("keyup",function(e){if(km[e.key])KY[km[e.key]]=0});
+$("jb").addEventListener("pointerdown",function(e){e.preventDefault();if(GS.st==="run")JR=true});
+var joy=$("joy"),kn=$("knob"),jid=null;
+function jm(e){var r=joy.getBoundingClientRect(),R=r.width/2,dx=e.clientX-(r.left+R),dy=e.clientY-(r.top+R),d=Math.hypot(dx,dy);if(d>R*.75){dx*=R*.75/d;dy*=R*.75/d}
+  J.x=dx/(R*.75);J.z=-dy/(R*.75);kn.style.transform="translate("+dx+"px,"+dy+"px)"}
+joy.addEventListener("pointerdown",function(e){jid=e.pointerId;joy.setPointerCapture(jid);jm(e)});
+joy.addEventListener("pointermove",function(e){if(e.pointerId===jid)jm(e)});
+function jend(e){if(e.pointerId===jid){jid=null;J.x=0;J.z=0;kn.style.transform=""}}
+joy.addEventListener("pointerup",jend);joy.addEventListener("pointercancel",jend);
+
+/* quiz */
+function showQ(gt){
+  var d=Q[gt.q],ov=$("ovQ");
+  ov.innerHTML='<div class="card"><div class="tag">Checkpoint '+(gt.q+1)+'/5 · '+d.d+'</div><div class="q"></div><div id="qo"></div><div class="fb" id="qf"></div><div class="center"><button class="btn g" id="qn" style="display:none">LANJUT LARI ▶</button></div></div>';
+  ov.querySelector(".q").textContent=d.q;
+  var box=$("qo");d.o.forEach(function(t,i){var b=document.createElement("button");b.className="opt";b.textContent="ABCDE".charAt(i)+". "+t;b.onclick=function(){pick(gt,i)};box.appendChild(b)});
+  ov.classList.add("on")}
+function pick(gt,i){
+  var d=Q[gt.q],bs=$("qo").children,ok=i===d.a;
+  for(var k=0;k<bs.length;k++)bs[k].disabled=true;
+  bs[d.a].classList.add("ok");if(!ok)bs[i].classList.add("no");
+  if(ok){GS.ok++;sfx("ok");sfx("point")}else{GS.bad++;sfx("bad")}
+  $("qf").textContent=(ok?"🎉 Benar! +20 poin. Jalan terbuka! ":wrongMsg[gt.q%3]+" Jawaban benar: "+"ABCDE".charAt(d.a)+". ")+d.e;
+  var n=$("qn");n.style.display="inline-block";
+  n.onclick=function(){$("ovQ").classList.remove("on");gt.open=true;ck.z=gt.z+3;sfx("check");say("Checkpoint! 🚩");GS.st="run";hud()}}
+function finish(){
+  $("hNilai").textContent=GS.ok*20+" / 100";
+  $("hDet").textContent="✅ Benar: "+GS.ok+"   ❌ Salah: "+GS.bad+"   🏁 Garis finis tercapai!";
+  show("hasil")}
+$("toRef").onclick=function(){show("ref")};
+
+/* refleksi */
+var sel={};
+document.querySelectorAll(".chips[data-g]").forEach(function(grp){var gk=grp.getAttribute("data-g");grp.querySelectorAll(".chip").forEach(function(b){b.onclick=function(){grp.querySelectorAll(".chip").forEach(function(x){x.classList.remove("on")});b.classList.add("on");sel[gk]=1;chk()}})});
+function chk(){$("refDone").disabled=!(sel[2]&&sel[3]&&sel[4]&&$("r1").value.trim().length>=5)}
+$("r1").addEventListener("input",chk);
+$("refDone").onclick=function(){drawCert();show("cert");sfx("cert")};
+$("again").onclick=function(){sel={};$("r1").value="";document.querySelectorAll(".chip").forEach(function(x){x.classList.remove("on")});$("refDone").disabled=true;reset();$("ovS").classList.add("on");$("ovQ").classList.remove("on");show("game")};
+
+/* sertifikat */
+var W=1600,H=1131;
+function star(x,cx,cy,r,col){x.fillStyle=col;x.beginPath();for(var i=0;i<10;i++){var a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.45:r;x.lineTo(cx+rr*Math.cos(a),cy+rr*Math.sin(a))}x.closePath();x.fill()}
+function drawCert(){
+  var x=$("cert").getContext("2d"),sc=GS.ok*20,ds=new Date().toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"});
+  var bgc=x.createLinearGradient(0,0,W,H);bgc.addColorStop(0,"#fffdf3");bgc.addColorStop(1,"#e9f7ff");x.fillStyle=bgc;x.fillRect(0,0,W,H);
+  var gold=x.createLinearGradient(0,0,W,H);gold.addColorStop(0,"#b8860b");gold.addColorStop(.5,"#ffd54a");gold.addColorStop(1,"#b8860b");
+  x.strokeStyle=gold;x.lineWidth=22;x.strokeRect(40,40,W-80,H-80);x.strokeStyle="#c2185b";x.lineWidth=5;x.strokeRect(78,78,W-156,H-156);x.strokeStyle=gold;x.lineWidth=3;x.strokeRect(96,96,W-192,H-192);
+  [[96,96],[W-96,96],[96,H-96],[W-96,H-96]].forEach(function(p){x.fillStyle="#7c4dff";x.beginPath();x.arc(p[0],p[1],26,0,7);x.fill();star(x,p[0],p[1],20,"#fff")});
+  for(var i=0;i<9;i++)star(x,330+i*125,170,16,pc[i%4]);
+  x.textAlign="center";x.font="800 90px Georgia,'Times New Roman',serif";x.fillStyle="#c2185b";x.fillText("SERTIFIKAT PENGHARGAAN",W/2,290);
+  x.font="700 32px Georgia,serif";x.fillStyle="#7a6a2a";x.fillText("STUMBLE MATH · PETUALANGAN MENAKLUKKAN SUKU BANYAK",W/2,345);
+  x.font="italic 36px Georgia,serif";x.fillStyle="#2b2350";x.fillText("Diberikan kepada:",W/2,425);
+  var size=112;x.font="italic 700 "+size+"px Georgia,serif";while(x.measureText(player).width>1200&&size>36){size-=4;x.font="italic 700 "+size+"px Georgia,serif"}
+  x.fillStyle="#5b2bd6";x.fillText(player,W/2,545);x.strokeStyle=gold;x.lineWidth=5;x.beginPath();x.moveTo(250,580);x.lineTo(W-250,580);x.stroke();
+  x.fillStyle="#2b2350";x.font="36px Georgia,serif";x.fillText("telah menyelesaikan game edukasi STUMBLE MATH",W/2,650);
+  x.font="700 38px Georgia,serif";x.fillText("Materi: Suku Banyak (Polinomial)",W/2,716);
+  x.font="italic 700 34px Georgia,serif";x.fillStyle="#c2185b";x.fillText("Selamat! Kamu berhasil menaklukkan tantangan Suku Banyak!",W/2,780);
+  var mx=W/2,my=925;
+  x.fillStyle="#e63946";x.beginPath();x.moveTo(mx-70,my-60);x.lineTo(mx-20,my-60);x.lineTo(mx-5,my+90);x.lineTo(mx-45,my+60);x.lineTo(mx-95,my+90);x.closePath();x.fill();
+  x.fillStyle="#3a86ff";x.beginPath();x.moveTo(mx+70,my-60);x.lineTo(mx+20,my-60);x.lineTo(mx+5,my+90);x.lineTo(mx+45,my+60);x.lineTo(mx+95,my+90);x.closePath();x.fill();
+  var mgr=x.createRadialGradient(mx-25,my-25,10,mx,my,85);mgr.addColorStop(0,"#fff4b0");mgr.addColorStop(.6,"#ffc300");mgr.addColorStop(1,"#b8860b");
+  x.fillStyle=mgr;x.beginPath();x.arc(mx,my,85,0,7);x.fill();x.strokeStyle="#8a6200";x.lineWidth=6;x.stroke();
+  x.fillStyle="#8a6200";x.font="900 64px Georgia,serif";x.fillText(String(sc),mx,my+16);x.font="700 20px Georgia,serif";x.fillText("NILAI",mx,my-34);
+  star(x,mx-130,my-10,26,"#ffb703");star(x,mx+130,my-10,26,"#ffb703");star(x,mx-190,my+30,18,"#ff5fa2");star(x,mx+190,my+30,18,"#7c4dff");
+  x.fillStyle="#2b2350";x.font="700 26px Georgia,serif";x.fillText("Tanggal Penyelesaian",330,890);x.font="34px Georgia,serif";x.fillText(ds,330,940);
+  x.strokeStyle="#2b2350";x.lineWidth=2;x.beginPath();x.moveTo(170,860);x.lineTo(490,860);x.moveTo(W-490,860);x.lineTo(W-170,860);x.stroke();
+  x.font="700 26px Georgia,serif";x.fillText("Nilai Akhir",W-330,890);x.font="900 52px Georgia,serif";x.fillStyle="#5b2bd6";x.fillText(sc+" / 100",W-330,950);
+  for(i=0;i<4;i++){x.fillStyle=pc[i];x.fillRect(330+i*235,1030,220,22)}}
+function makePDF(cv2){return new Promise(function(res){cv2.toBlob(function(b){b.arrayBuffer().then(function(ab){
+  var jpg=new Uint8Array(ab),enc=new TextEncoder(),parts=[],len=0,off=[];
+  function push(d){var u=typeof d==="string"?enc.encode(d):d;parts.push(u);len+=u.length}
+  function obj(n,s){off[n]=len;push(n+" 0 obj\n"+s+"\nendobj\n")}
+  push("%PDF-1.4\n");obj(1,"<</Type/Catalog/Pages 2 0 R>>");obj(2,"<</Type/Pages/Kids[3 0 R]/Count 1>>");
+  obj(3,"<</Type/Page/Parent 2 0 R/MediaBox[0 0 842 595]/Resources<</XObject<</Im0 4 0 R>>>>/Contents 5 0 R>>");
+  off[4]=len;push("4 0 obj\n<</Type/XObject/Subtype/Image/Width "+W+"/Height "+H+"/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length "+jpg.length+">>\nstream\n");push(jpg);push("\nendstream\nendobj\n");
+  var c="q 842 0 0 595 0 0 cm /Im0 Do Q";obj(5,"<</Length "+c.length+">>\nstream\n"+c+"\nendstream");
+  var xr=len;push("xref\n0 6\n0000000000 65535 f \n");for(var i=1;i<=5;i++)push(String(off[i]).padStart(10,"0")+" 00000 n \n");
+  push("trailer\n<</Size 6/Root 1 0 R>>\nstartxref\n"+xr+"\n%%EOF");res(new Blob(parts,{type:"application/pdf"}))})},"image/jpeg",.95)})}
+function makePNG(cv2){return new Promise(function(r){cv2.toBlob(r,"image/png")})}
+function save(ext,maker){
+  var msg=$("dlmsg");msg.textContent="";
+  var p=(window.claude&&window.claude.use)?window.claude.use("downloads"):Promise.resolve(null);
+  maker($("cert")).then(function(blob){return p.then(function(d){
+    if(!d){msg.textContent="Fitur unduh tidak tersedia di tampilan ini. Buka game ini langsung di claude.ai.";return}
+    var safe=player.replace(/[^\p{L}\p{N}_-]+/gu,"_").replace(/^_+|_+$/g,"")||"Pemain";
+    return d.save({filename:"Sertifikat-Stumble-Math-"+safe+"."+ext,data:blob}).then(function(){msg.textContent="Sertifikat "+ext.toUpperCase()+" tersimpan. ✅"})})
+  }).catch(function(e){msg.textContent=(e&&e.code==="declined")?"Unduhan dibatalkan.":"Unduhan gagal. Coba lagi."})}
+$("dl").onclick=function(){save("pdf",makePDF)};$("dlp").onclick=function(){save("png",makePNG)};
+})();
+</script>
+</body>
+</html>
